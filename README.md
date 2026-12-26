@@ -15,7 +15,9 @@ A single-page online invitation for the wedding of Vinay and Shilpa.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole site: markup, styles and scripts in one file |
+| `index.html` | The page content, base styles and compiled app |
+| `theme.css` | Celebration theme: colours, toran garlands and subtle animations |
+| `celebrate.js` | Falling petals, petal shower and the pause button |
 
 There is no build step. The page is an exported, compiled React app, so the text lives inside the minified script in `index.html`.
 
