@@ -20,9 +20,12 @@ Names, date, venue, parents' names and events are in `src/data.js`. Some wording
 
 ## Deploy
 
-1. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Do this before merging into `main`: with "Deploy from a branch", GitHub would serve the unbuilt source and the page would be blank.
-2. Push or merge to `main`. The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
-3. A custom domain is set under **Settings → Pages → Custom domain**.
+The live site is built from the `react-app` branch. `main` holds a separate plain HTML version.
+
+1. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. "Deploy from a branch" would publish the unbuilt source and show a blank page.
+2. Push to `react-app`. The workflow in `.github/workflows/deploy.yml` tests, builds and publishes the site.
+3. If GitHub rejects the deployment because of branch rules, allow `react-app` under **Settings → Environments → github-pages**.
+4. A custom domain is set under **Settings → Pages → Custom domain**.
 
 There is no router: the page uses `#events`, `#venue` and `#rsvp` anchors, so refreshing or sharing those links works without a `404.html` or `HashRouter`.
 
