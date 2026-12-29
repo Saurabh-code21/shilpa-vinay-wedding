@@ -23,12 +23,9 @@ There is no build step. The page is an exported, compiled React app, so the text
 
 Open `index.html` in a browser. An internet connection is needed for the Google Fonts.
 
-## Publish with GitHub Pages
+## Publishing
 
-1. Push the `main` branch to GitHub.
-2. In the repository, go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-4. After a few minutes the site is available at <https://saurabh-code21.github.io/shilpa-vinay-wedding/>.
+This branch is the plain HTML version and is not the published one. The live site is built from the `react-app` branch with GitHub Actions; see the README there.
 
 ## Known limitation: RSVP
 
