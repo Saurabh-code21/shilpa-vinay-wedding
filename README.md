@@ -1,36 +1,35 @@
 # Vinay & Shilpa — Wedding Invitation
 
-A single-page wedding invitation built with React, Vite and Tailwind CSS, hosted on GitHub Pages.
+A single-page online invitation for the wedding of Vinay and Shilpa.
 
-**Kalyanam:** Thursday, 11 February 2027 · Valura, Bengaluru
+**Kalyanam:** Thursday, 11 February 2027 (Muhurtham time to be announced)
+**Venue:** Valura, Sy No: 189, BSF-STS Road, Bagalur Main Rd, Kattigenahalli, Bengaluru, Karnataka 560063 ([directions](https://maps.app.goo.gl/Y18ckFKyokkMYusV6))
 
-## Run it
+## What's on the page
 
-```bash
-npm install
-npm run dev       # local development
-npm run build     # production build in dist/
-npm run preview   # serve the build locally
-```
+- Event details, including Haldi, Mehendi and Kalyanam
+- Venue address with a directions link
+- RSVP form (see the note below)
 
-## Edit the details
+## Files
 
-Names, date, venue, parents' names and events are in `src/data.js`. Some wording is written directly in `src/App.jsx`.
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole site: markup, styles and scripts in one file |
 
-## Deploy
+There is no build step. The page is an exported, compiled React app, so the text lives inside the minified script in `index.html`.
 
-1. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Do this before merging into `main`: with "Deploy from a branch", GitHub would serve the unbuilt source and the page would be blank.
-2. Push or merge to `main`. The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
-3. A custom domain is set under **Settings → Pages → Custom domain**.
+## View it locally
 
-There is no router: the page uses `#events`, `#venue` and `#rsvp` anchors, so refreshing or sharing those links works without a `404.html` or `HashRouter`.
+Open `index.html` in a browser. An internet connection is needed for the Google Fonts.
 
-## RSVP
+## Publish with GitHub Pages
 
-GitHub Pages cannot store form responses. Until a service is connected, guests who submit the form see a message that online RSVP is not set up.
+1. Push the `main` branch to GitHub.
+2. In the repository, go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`.
+4. After a few minutes the site is available at <https://saurabh-code21.github.io/shilpa-vinay-wedding/>.
 
-To connect one, add a repository variable named `VITE_RSVP_ENDPOINT` (**Settings → Secrets and variables → Actions → Variables**) with a URL that accepts a JSON `POST`, such as a Formspree form. The URL is visible to anyone who views the site.
+## Known limitation: RSVP
 
-## Other samples
-
-`cards.html`, `cards-horizontal.html` and `index-first-draft.html` are standalone design samples. They are not part of the build.
+The RSVP form sends responses to a backend that was part of the original hosting platform. GitHub Pages only serves static files, so **RSVPs are not saved** there. The form needs to be connected to another service before guests use it.
