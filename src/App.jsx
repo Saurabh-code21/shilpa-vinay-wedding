@@ -15,6 +15,7 @@ import { Divider, Lamp, Lotus, Monogram, Reveal, SectionHeading } from './compon
 import { EVENTS, WEDDING } from './data.js';
 import useCountdown from './useCountdown.js';
 import { saveRsvp } from './rsvp.js';
+import Petals from './Petals.jsx';
 
 export default function App() {
   let countdown = useCountdown(WEDDING.weddingISO),
@@ -96,12 +97,8 @@ export default function App() {
     labelClass =
       'mb-1.5 block text-[14px] font-bold uppercase tracking-[0.2em] text-[var(--maroon)]';
   return (
-    <div
-      className="min-h-screen overflow-x-clip"
-    >
-      <header
-        className="sticky top-0 z-30 border-b-2 border-[#c9a24d] bg-[#f7ecd2]"
-      >
+    <div className="min-h-screen overflow-x-clip">
+      <header className="sticky top-0 z-30 border-b-2 border-[#c9a24d] bg-[#f7ecd2]">
         <div className="mx-auto flex max-w-[620px] items-center justify-between gap-3 px-4 py-1.5">
           <a
             href="#top"
@@ -129,64 +126,67 @@ export default function App() {
           </nav>
         </div>
       </header>
+      <Petals />
       <main id="top" className="mx-auto max-w-[620px] shadow-[0_0_70px_rgba(71,50,20,0.45)]">
-        <section className="relative">
-          <img
-            src={templeFrame}
-            alt="Watercolour South Indian temple frame with carved pillars, banana leaves, hanging brass lamps, a gopuram and pink lotus flowers"
-            className="block aspect-[2/3] w-full object-cover"
-          />
-          <div
-            className="cover-panel pointer-events-none absolute left-1/2 top-[2.5%] h-[74%] w-[82%] -translate-x-1/2"
-            aria-hidden="true"
-          />
-          <div className="hero-halo absolute inset-0 flex flex-col items-center px-[15%] pt-[5%] text-center">
-            <p className="whitespace-nowrap text-[clamp(0.86rem,3.9vw,1.08rem)] font-bold uppercase tracking-[0.3em] text-[#66470b]">
-              Save The Date
-            </p>
-            <p className="mt-1 max-w-[17rem] text-balance text-[clamp(0.98rem,4.4vw,1.22rem)] font-semibold italic leading-snug text-[#4a0c1a]">
-              United in devotion, with the blessings of all guardians of dharma
-            </p>
-            <h1 className="cover-name mt-[6%] font-script leading-[0.98]">
-              <span className="block text-[clamp(2.9rem,13.5vw,4.9rem)]">{WEDDING.groom}</span>
-              <span className="block text-[clamp(1.4rem,6.5vw,2.2rem)] leading-[0.9] text-[#66470b]">
-                &
-              </span>
-              <span className="block text-[clamp(2.9rem,13.5vw,4.9rem)]">{WEDDING.bride}</span>
-            </h1>
-            <p className="mt-[2.5%] whitespace-nowrap text-[clamp(0.92rem,4.2vw,1.15rem)] font-bold uppercase tracking-[0.34em] text-[#1f4519]">
-              {WEDDING.eventName}
-            </p>
-            <div className="mt-[3.5%] w-full max-w-[210px]">
-              <Divider />
+        <section className="hero relative">
+          <div className="hero-frame relative w-full [container-type:inline-size]">
+            <img
+              src={templeFrame}
+              alt="Watercolour South Indian temple frame with carved pillars, banana leaves, hanging brass lamps, a gopuram and pink lotus flowers"
+              className="block aspect-[2/3] w-full object-cover"
+            />
+            <div
+              className="cover-panel pointer-events-none absolute left-1/2 top-[2.5%] h-[74%] w-[82%] -translate-x-1/2"
+              aria-hidden="true"
+            />
+            <div className="hero-halo absolute inset-0 flex flex-col items-center px-[15%] pt-[5%] text-center">
+              <p className="whitespace-nowrap text-[clamp(0.86rem,3.9cqw,1.08rem)] font-bold uppercase tracking-[0.3em] text-[#66470b]">
+                Save The Date
+              </p>
+              <p className="mt-1 max-w-[17rem] text-balance text-[clamp(0.98rem,4.4cqw,1.22rem)] font-semibold italic leading-snug text-[#4a0c1a]">
+                United in devotion, with the blessings of all guardians of dharma
+              </p>
+              <h1 className="cover-name mt-[6%] font-script leading-[0.98]">
+                <span className="block text-[clamp(2.9rem,13.5cqw,4.9rem)]">{WEDDING.groom}</span>
+                <span className="block text-[clamp(1.4rem,6.5cqw,2.2rem)] leading-[0.9] text-[#66470b]">
+                  &
+                </span>
+                <span className="block text-[clamp(2.9rem,13.5cqw,4.9rem)]">{WEDDING.bride}</span>
+              </h1>
+              <p className="mt-[2.5%] whitespace-nowrap text-[clamp(0.92rem,4.2cqw,1.15rem)] font-bold uppercase tracking-[0.34em] text-[#1f4519]">
+                {WEDDING.eventName}
+              </p>
+              <div className="mt-[3.5%] w-full max-w-[210px]">
+                <Divider />
+              </div>
+              <p className="mt-[3.5%] whitespace-nowrap text-[clamp(1.6rem,7.6cqw,2.3rem)] font-bold leading-none tracking-[0.1em] text-[#4a0c1a]">
+                11 · 02 · 2027
+              </p>
+              <p className="mt-2 whitespace-nowrap text-[clamp(1.02rem,4.6cqw,1.32rem)] font-semibold italic leading-snug text-[#3a2210]">
+                {WEDDING.dateLabel}
+              </p>
+              <p className="mt-2 whitespace-nowrap text-[clamp(0.9rem,4.1cqw,1.14rem)] font-bold uppercase tracking-[0.18em] text-[#4a0c1a]">
+                {WEDDING.venueName}
+                {' · Bengaluru'}
+              </p>
+              <a
+                href="#rsvp"
+                className="mt-[4.5%] rounded-full border-2 border-[#c9a24d] bg-[#4a0c1a] px-9 py-3 text-[14px] font-bold uppercase tracking-[0.24em] text-[#fff7e6] shadow-[0_8px_22px_rgba(74,12,26,0.45)] transition hover:bg-[#3d0a16]"
+                style={{
+                  textShadow: 'none',
+                }}
+              >
+                RSVP
+              </a>
             </div>
-            <p className="mt-[3.5%] whitespace-nowrap text-[clamp(1.6rem,7.6vw,2.3rem)] font-bold leading-none tracking-[0.1em] text-[#4a0c1a]">
-              11 · 02 · 2027
-            </p>
-            <p className="mt-2 whitespace-nowrap text-[clamp(1.02rem,4.6vw,1.32rem)] font-semibold italic leading-snug text-[#3a2210]">
-              {WEDDING.dateLabel}
-            </p>
-            <p className="mt-2 whitespace-nowrap text-[clamp(0.9rem,4.1vw,1.14rem)] font-bold uppercase tracking-[0.18em] text-[#4a0c1a]">
-              {WEDDING.venueName}
-              {' · Bengaluru'}
-            </p>
             <a
-              href="#rsvp"
-              className="mt-[4.5%] rounded-full border-2 border-[#c9a24d] bg-[#4a0c1a] px-9 py-3 text-[14px] font-bold uppercase tracking-[0.24em] text-[#fff7e6] shadow-[0_8px_22px_rgba(74,12,26,0.45)] transition hover:bg-[#3d0a16]"
-              style={{
-                textShadow: 'none',
-              }}
+              href="#invitation"
+              aria-label="Scroll to the invitation"
+              className="floaty absolute bottom-[2.5%] left-1/2 -translate-x-1/2 rounded-full bg-[#fff6de] p-1 text-[#66470b] shadow-md"
             >
-              RSVP
+              <ChevronDown className="h-6 w-6" />
             </a>
           </div>
-          <a
-            href="#invitation"
-            aria-label="Scroll to the invitation"
-            className="floaty absolute bottom-[2.5%] left-1/2 -translate-x-1/2 rounded-full bg-[#fff6de] p-1 text-[#66470b] shadow-md"
-          >
-            <ChevronDown className="h-6 w-6" />
-          </a>
         </section>
         <div className="paper relative">
           <div
@@ -198,7 +198,7 @@ export default function App() {
             aria-hidden="true"
           />
           <section id="invitation" className="scroll-mt-16 px-6 pt-14 sm:px-12">
-            <Reveal>
+            <Reveal className="invitation-words">
               <SectionHeading>The Invitation</SectionHeading>
               <p className="mx-auto mt-6 max-w-[460px] text-center text-[20px] font-semibold leading-relaxed text-[var(--ink)]">
                 {
@@ -211,7 +211,7 @@ export default function App() {
                 {WEDDING.groom} <span className="text-[var(--gold)]">&</span> {WEDDING.bride}
               </p>
             </Reveal>
-            <Reveal className="mt-8">
+            <Reveal className="invitation-picture mt-8">
               <figure className="relative mx-auto max-w-[500px]">
                 <div
                   className="pointer-events-none absolute -inset-2 border border-[var(--gold)]/60"
@@ -236,7 +236,7 @@ export default function App() {
                 begin as one.
               </p>
             </Reveal>
-            <Reveal>
+            <Reveal className="invitation-parents">
               <div className="mx-auto mt-9 grid max-w-[500px] gap-6 text-center sm:grid-cols-2 sm:gap-0">
                 <div className="px-4 sm:border-r sm:border-[var(--gold-pale)]">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-[var(--brass)]">
@@ -277,7 +277,7 @@ export default function App() {
                   The auspicious day is here.
                 </p>
               ) : (
-                <div className="mx-auto mt-8 grid max-w-[470px] grid-cols-4 gap-2.5 sm:gap-4">
+                <div className="countdown-grid mx-auto mt-8 grid max-w-[470px] grid-cols-4 gap-2.5 sm:gap-4">
                   {[
                     {
                       v: countdown.days,
@@ -324,16 +324,16 @@ export default function App() {
             <Reveal>
               <SectionHeading>Wedding Events</SectionHeading>
             </Reveal>
-            <div className="relative mx-auto mt-10 max-w-[470px]">
+            <div className="events-list relative mx-auto mt-10 max-w-[470px]">
               <div
-                className="absolute bottom-4 left-[13px] top-2 w-px"
+                className="events-line absolute bottom-4 left-[13px] top-2 w-px"
                 aria-hidden="true"
                 style={{
                   background:
                     'repeating-linear-gradient(180deg, var(--gold) 0 5px, transparent 5px 11px)',
                 }}
               />
-              <div className="space-y-10">
+              <div className="events-grid space-y-10">
                 {EVENTS.map((x) => (
                   <Reveal key={x.name}>
                     <article className="relative pl-12">
@@ -385,7 +385,7 @@ export default function App() {
           <section id="venue" className="mt-16 scroll-mt-16 px-6 text-center sm:px-12">
             <Reveal>
               <SectionHeading>The Venue</SectionHeading>
-              <div className="relative mx-auto mt-9 max-w-[470px] px-6 py-10">
+              <div className="venue-card relative mx-auto mt-9 max-w-[470px] px-6 py-10">
                 <div
                   className="pointer-events-none absolute inset-0 arch border border-[var(--gold)]"
                   aria-hidden="true"
@@ -440,7 +440,7 @@ export default function App() {
                 Kindly respond so we may make arrangements for your gracious presence.
               </p>
               {sent ? (
-                <div className="relative mx-auto mt-9 max-w-[470px] px-6 py-10 text-center">
+                <div className="rsvp-card relative mx-auto mt-9 max-w-[470px] px-6 py-10 text-center">
                   <div
                     className="pointer-events-none absolute inset-0 border border-[var(--gold)]"
                     aria-hidden="true"
@@ -467,7 +467,7 @@ export default function App() {
                   </div>
                 </div>
               ) : (
-                <div className="relative mx-auto mt-9 max-w-[470px] px-5 py-8 sm:px-8">
+                <div className="rsvp-card relative mx-auto mt-9 max-w-[470px] px-5 py-8 sm:px-8">
                   <div
                     className="pointer-events-none absolute inset-0 border border-[var(--gold)]/80"
                     aria-hidden="true"

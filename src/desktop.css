@@ -1,0 +1,161 @@
+/* Wide screens use the whole window. Nothing here applies to phones. */
+.petals {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  body {
+    background-color: var(--ivory);
+  }
+
+  #root header > div,
+  #root main {
+    max-width: none;
+  }
+
+  #root header > div {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  main {
+    box-shadow: none;
+  }
+
+  /* Artwork fits the window height, on a soft blurred copy of itself */
+  .hero {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    z-index: -1;
+    background: url('./assets/temple-frame.jpg') center / cover;
+    filter: blur(22px) saturate(1.1);
+    opacity: 0.55;
+  }
+
+  .hero-frame {
+    width: min(620px, calc((100vh - 100px) * 2 / 3));
+    min-width: 360px;
+    box-shadow: 0 16px 50px rgb(71 50 20 / 0.35);
+  }
+
+  .paper > section,
+  .paper > footer {
+    padding-left: max(3rem, calc(50% - 600px));
+    padding-right: max(3rem, calc(50% - 600px));
+  }
+
+  #invitation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'words picture' 'parents picture';
+    align-content: center;
+    column-gap: 4rem;
+  }
+
+  .invitation-words {
+    grid-area: words;
+    align-self: end;
+  }
+
+  .invitation-picture {
+    grid-area: picture;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  /* Keep the whole picture within the window height */
+  .invitation-picture figure {
+    max-width: min(500px, calc((100vh - 180px) * 3 / 4));
+  }
+
+  .invitation-parents {
+    grid-area: parents;
+    align-self: start;
+  }
+
+  .countdown-grid {
+    max-width: 760px;
+  }
+
+  .events-list {
+    max-width: none;
+  }
+
+  .events-line {
+    display: none;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 4rem;
+  }
+
+  .events-grid > * {
+    margin: 0 !important;
+  }
+
+  .venue-card,
+  .rsvp-card {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .events-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .petals {
+    display: block;
+  }
+
+  .petal {
+    position: fixed;
+    top: -24px;
+    z-index: 40;
+    pointer-events: none;
+    border-radius: 80% 0 80% 0;
+    opacity: 0.7;
+    animation: petal-fall linear infinite;
+  }
+
+  .petal-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 41;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--maroon);
+    font-size: 13px;
+  }
+
+  .is-paused .petal {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes petal-fall {
+  50% {
+    transform: translate(40px, 55vh) rotate(180deg);
+  }
+  100% {
+    transform: translate(-16px, 110vh) rotate(360deg);
+  }
+}

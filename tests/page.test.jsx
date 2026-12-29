@@ -60,3 +60,12 @@ describe('countdown', () => {
     expect(screen.queryByText('Seconds')).not.toBeInTheDocument();
   });
 });
+
+describe('desktop petals', () => {
+  it('can be paused and played again', () => {
+    render(<App />);
+    act(() => screen.getByRole('button', { name: 'Pause petals' }).click());
+    act(() => screen.getByRole('button', { name: 'Play petals' }).click());
+    expect(screen.getByRole('button', { name: 'Pause petals' })).toBeInTheDocument();
+  });
+});
