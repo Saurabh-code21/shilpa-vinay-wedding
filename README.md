@@ -9,7 +9,6 @@ A single-page wedding invitation built with React, Vite and Tailwind CSS, hosted
 ```bash
 npm install
 npm run dev       # local development
-npm test          # page, button and form tests
 npm run build     # production build in dist/
 npm run preview   # serve the build locally
 ```
@@ -31,3 +30,7 @@ There is no router: the page uses `#events`, `#venue` and `#rsvp` anchors, so re
 GitHub Pages cannot store form responses. Until a service is connected, guests who submit the form see a message that online RSVP is not set up.
 
 To connect one, add a repository variable named `VITE_RSVP_ENDPOINT` (**Settings → Secrets and variables → Actions → Variables**) with a URL that accepts a JSON `POST`, such as a Formspree form. The URL is visible to anyone who views the site.
+
+## Other samples
+
+`cards.html`, `cards-horizontal.html` and `index-first-draft.html` are standalone design samples. They are not part of the build.
